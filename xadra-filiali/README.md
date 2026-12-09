@@ -26,6 +26,7 @@ Yangi joyni jihozlash loyihasi. Founder namunalari tartibida tayyorlangan: Berun
 | `Xadra_tizim_elektr_v1.2.pdf` / `-1…-3.png` | **Elektr (18.10)**, 3 varaq: rozetkalar (78 + 7 ta doska rozetkasi 1.6 m) va KK1, KK2, VV1 kuch liniyalari; yoritish (3D dagi chiroqlar, 13 vyklyuchatel); shit guruhlari (har sinfga alohida difavtomat), bir chiziqli sxema, 1-qavat resepshn rozetkalari; kabellar VVGng-LS 3×2.5 / 3×1.5 / 5×4 |
 | `Xadra_2-qavat_taklif_koridor-davomi_v1.2.png` | 16.10 taklif eskizi (tasdiq uchun yuborilgan): koridorlar 4-xona orqali davom etadi, kladovka, 1 m suriladigan eshiklar. Keyingi aniqlik: tashqi havo — 3-xona ko'cha tomonidan, konditsioner — tashqi devor yonida |
 | `Xadra_3-qavat_reja_v1.2.pdf` / `.png` | A3, 1:50: 5-xona (o'quv, 24 o'rin) va 2-xona (erkaklar hojatxonasi); 1, 3, 4-xonalar o'zgarmaydi |
+| `Xadra_3-qavat_WC_kabinalar_ish_chizmasi_v1.2.pdf` / `.png` | **Usta uchun** (A3, 09.12): erkaklar hojatxonasi kabinalari — reja 1:30 (to'siq o'qlari, eshiklar, supa sathlari), old ko'rinish, yon kesim, kesib olinadigan detallar va furnitura ro'yxati (`manba/wc-kabina.mjs`) |
 | `Xadra_3-qavat_reja_rangsiz_v1.2.pdf` / `.png` | A3, 1:50: 3-qavat rangsiz (oq-qora), mebelsiz — xonalar o'lchami va maydoni, hojatxona jihozlari kontur bilan |
 | `Xadra_3-qavat_3D_v1.2.pdf` / `.png` | A3: 3-qavatning Blender 3D ko'rinishlari — umumiy, 5-xona doska tomonga, hojatxona ichidan |
 | `Xadra_3-qavat_WC_panellar_v1.2.pdf` / `.png` | A3: 3-qavat erkaklar hojatxonasi — 3 xil plastik marmar devor paneli, har biri 3 ko'rinishda; 2-bet — kabina eshiklari yopiq (`_yopiq` PNG) (03.11) |
@@ -96,6 +97,7 @@ python blender2.py 2qavat.json ../chizma/3d --logosiz --faqat logo,k1,k2      # 
 python blender2.py 2qavat.json ../chizma/3d --variant B --faqat k1,k2,k1_chap   # shisha devor B varianti
 node blender3-malumot.mjs > 3qavat.json && python blender3.py 3qavat.json ../chizma/3d
 # panel variantlari: ... --faqat wc1,wc2,wc3 --panel 1   (2, 3 ham)
+node wc-kabina.mjs                                   # 3-qavat WC kabinalar ish chizmasi (usta uchun)
 python blender-sahna.py - ../chizma/3d && node sahna-varaq.mjs   # 2-qavat koworking sahna devori (alohida sahna va A3 varaq)
 
 node albom.mjs          # 3D varaqlar, xarajatlar xulosasi va bitta albom PDF
