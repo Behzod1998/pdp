@@ -65,8 +65,8 @@ internet va elektr — Toshkent taxminiy narxlari.
 8. Hojatxona paneli: qaysi variant (1/2/3), narxi; Excel'dagi devor kafeli o'rniga panel qo'yilsinmi.
 9. Supa chegarasi (eshikdan 2.50 m) va unitaz kabinasi kengligi (1.00 m) to'g'rimi.
 10. Hojatxona zayavkasi: dekor panel 28 dona (95.2 m²) — chizma bo'yicha ~44 m² (15 dona); kafel kleyi 20 qop (~5 yetadi); santexnika ishlari ulushi; asosiy jadvalda devor kafeli (58 m²) o'rniga panel.
-12. Xona raqamlari (10.12, `xona-raqam.mjs`): 10-raqam qaysi xonaga (ro'yxatda 9 dan keyin 11).
 11. Koworking sahnasi: taroq plankasining aniq eni/uzunligi (3.42 m dan qisqa bo'lsa — yotiq chok joyi); tor B bo'laklar eni (0.30 taxmin).
+12. Xona raqamlari (10.12, `xona-raqam.mjs`): 10-raqam qaysi xonaga (ro'yxatda 9 dan keyin 11).
 
 ## Qayta yig'ish (yangi muhitda)
 
