@@ -16,7 +16,7 @@ const olch = x => `${((x.x2 - x.x1) / 1000).toFixed(2)} × ${((x.y2 - x.y1) / 10
 
 export const VB_RANGSIZ = { x1: -2350, y1: -2400, x2: 25450, y2: 25900 };
 
-export function rangsizSvg({ vb = VB_RANGSIZ, olchamMm = false } = {}) {
+export function rangsizSvg({ vb = VB_RANGSIZ, olchamMm = false, xonaYozuv = true } = {}) {
   const q = [`<defs><pattern id="gkl" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <line x1="0" y1="0" x2="0" y2="120" stroke="${Q}" stroke-width="16"/></pattern></defs>`];
   q.push(R(vb, 'fill="#fff"'));
@@ -76,11 +76,11 @@ export function rangsizSvg({ vb = VB_RANGSIZ, olchamMm = false } = {}) {
   // yozuvlar: nomi, ichki o'lchami, maydoni
   const kor = Object.fromEntries(korsatkichlar().map(z => [z.kod, z]));
   const X = kod => XONALAR.find(r => r.kod === kod);
-  sinflar().forEach(x => {
+  if (xonaYozuv) sinflar().forEach(x => {     // xonaYozuv: false — sinf va xizmat xonalari nomisiz (xona-raqam.mjs o'z raqamini qo'yadi)
     const cx = (x.x1 + x.x2) / 2, cy = (x.y1 + x.y2) / 2;
     q.push(T(cx, cy - 250, `${x.kod.slice(2)}-xona`, 520, 'font-weight="700"'), T(cx, cy + 200, olch(x), 300), T(cx, cy + 560, `${kor[x.kod].A.toFixed(1)} m²`, 300));
   });
-  [['XZ1', 'Offline sotuv'], ['XZ2', 'Admin'], ['XZ3', 'Ustozlar xonasi'], ['XZ4', 'Call-markaz']].forEach(([kod, nom]) => {
+  if (xonaYozuv) [['XZ1', 'Offline sotuv'], ['XZ2', 'Admin'], ['XZ3', 'Ustozlar xonasi'], ['XZ4', 'Call-markaz']].forEach(([kod, nom]) => {
     const x = X(kod), cx = (x.x1 + x.x2) / 2, cy = (x.y1 + x.y2) / 2;
     q.push(T(cx, cy - 120, nom, 330, 'font-weight="700"'), T(cx, cy + 250, `${olch(x)} · ${xonaMaydoni(x).toFixed(1)} m²`, 230));
   });
