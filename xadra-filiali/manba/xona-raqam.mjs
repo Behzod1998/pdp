@@ -1,13 +1,14 @@
 // 2-qavat — xonalar raqami (eshik tablichkasi) uchun reja: tablichka yasaydigan va o'rnatadigan usta uchun, A3 landshaft (PDF va PNG).
 // Raqamlash tartibi — buyurtmachi (10.12): kirish tomondagi koridorda (K2) chapdan — sotuv 1, admin 2, keyingi xona 3; so'ng soat
 // strelkasi bo'yicha o'ng tomonga: oxirgi xona 4, keyingisi 5, koridor boshidagi 6; chap koridorda (K1) ko'cha tomondagi xonalar
-// 7, 8, 9; ustozlar xonasi 11, call-markaz (server) 12. 10-raqam buyurtmachi ro'yxatida yo'q — ochiq savol.
+// 7, 8, 9; ustozlar xonasi 10, call-markaz (server) 11 (tuzatish, 10.12); 3-qavatdagi o'quv xonasi — 12.
 //   node xona-raqam.mjs
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { LOYIHA, XONALAR, ESHIKLAR } from './model.mjs';
 import { rangsizSvg, VB_RANGSIZ } from './rangsiz-reja.mjs';
+import { q3Svg } from './qavat3.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -28,8 +29,8 @@ export const XONA_RAQAM = [
   [7, 'SR1', "O'quv xonasi", 'K1', "chap (ko'cha tomoni)"],
   [8, 'SR2', "O'quv xonasi", 'K1', "chap (ko'cha tomoni)"],
   [9, 'SR3', "O'quv xonasi", 'K1', "chap (ko'cha tomoni, oxirida)"],
-  [11, 'XZ3', 'Ustozlar xonasi', 'K1', "o'ng"],
-  [12, 'XZ4', 'Call-markaz (server xonasi)', 'K1', "o'ng (boshida)"],
+  [10, 'XZ3', 'Ustozlar xonasi', 'K1', "o'ng"],
+  [11, 'XZ4', 'Call-markaz (server xonasi)', 'K1', "o'ng (boshida)"],
 ];
 const X = kod => XONALAR.find(r => r.kod === kod);
 const E = kod => ESHIKLAR.find(e => e.kod === kod);
@@ -74,22 +75,34 @@ h2 { font-size: 10pt; margin: 1mm 0 1.2mm; }
 table { width: 100%; border-collapse: collapse; font-size: 8pt; }
 td, th { padding: .9mm 1mm; border-bottom: .2mm solid #ccc; text-align: left; vertical-align: top; } th { background: #f1f0ed; font-size: 7.4pt; }
 td.n { width: 10mm; } td.n b { display: inline-block; width: 7mm; height: 7mm; line-height: 7mm; border-radius: 50%; background: #1f1f1f; color: #fff; text-align: center; font-size: 9pt; }
-tr.bosh td { color: #b0352a; font-style: italic; }
 .izoh { font-size: 7.6pt; line-height: 1.45; color: #333; margin-top: 3mm; } .izoh p { margin-bottom: 1.4mm; } .izoh b { color: #1f1f1f; }
+.q3 { margin-top: 2mm; width: 58mm; float: right; margin-left: 3mm; } .q3 h2 { font-size: 8.5pt; } .q3 svg { display: block; border: .3mm solid #ccc; }
 .belgi { display: inline-block; width: 4.4mm; height: 4.4mm; line-height: 4.4mm; border-radius: 50%; background: #d6452f; color: #fff; font-size: 6.5pt; font-weight: 700; text-align: center; vertical-align: middle; }
 `;
 
 const qatorlar = [];
 for (const r of XONA_RAQAM) {
-  if (r[0] === 11) qatorlar.push(`<tr class="bosh"><td class="n"><b style="background:#bbb">10</b></td><td colspan="3">buyurtmachi ro'yxatida yo'q — qaysi xona? (aniqlanadi)</td></tr>`);
   const x = X(r[1]);
   qatorlar.push(`<tr><td class="n"><b>${r[0]}</b></td><td><b>${r[2]}</b></td><td>${r[3]} koridori, ${r[4]}</td><td>${((x.x2 - x.x1) / 1000).toFixed(2)} × ${((x.y2 - x.y1) / 1000).toFixed(2)}</td></tr>`);
+}
+
+qatorlar.push(`<tr><td class="n"><b>12</b></td><td><b>O'quv xonasi</b></td><td>3-qavat, koridordan (zinadan chiqib o'ngda)</td><td>5.45 × 8.60</td></tr>`);
+
+// 3-qavat: o'quv xonasi (5-xona) — 12; eshigi koridor tomonda (x = 5750…6100, y = 4400…5300)
+function reja3() {
+  const T = (x, y, s, size, a = '') => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" ${a}>${s}</text>`;
+  const q = [`<circle cx="8825" cy="7300" r="1100" fill="#1f1f1f"/>`, T(8825, 7700, '12', 1200, 'font-weight="700" fill="#fff"'),
+    T(8825, 9050, "O'quv xonasi", 480, 'font-weight="700" fill="#1f1f1f"'),
+    `<line x1="5750" y1="4850" x2="5250" y2="4850" stroke="#d6452f" stroke-width="40"/>`, `<circle cx="5250" cy="4850" r="420" fill="#d6452f" stroke="#fff" stroke-width="60"/>`,
+    T(5250, 5020, '12', 430, 'font-weight="700" fill="#fff"'), T(1600, 5300, 'Zinapoya', 380, 'font-weight="700" fill="#555"'), T(9300, 1900, 'Erkaklar WC', 380, 'font-weight="700" fill="#555"')];
+  return q3Svg({ olcham: false, yozuv: false, vb: { x1: -200, y1: -200, x2: 12050, y2: 12500 } })
+    .replace(/width="[^"]+mm" height="[^"]+mm"/, 'width="100%"').replace(/<\/svg>$/, `${q.join('')}</svg>`);
 }
 
 const html = () => `<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>Xona raqamlari</title><style>${CSS}</style></head><body>
 <section class="varaq">
   <header>
-    <div><div class="brend">${LOYIHA.brend} · ${LOYIHA.filial}</div><h1>2-qavat — xonalar raqami (eshik tablichkalari)</h1></div>
+    <div><div class="brend">${LOYIHA.brend} · ${LOYIHA.filial}</div><h1>Xonalar raqami (eshik tablichkalari) — 2-qavat va 3-qavat</h1></div>
     <div class="ong">${LOYIHA.versiya} · 10.12.2026<br>Raqamlash tartibi — buyurtmachi ko'rsatmasi bo'yicha</div>
   </header>
   <div class="asosiy">
@@ -97,13 +110,14 @@ const html = () => `<!doctype html><html lang="uz"><head><meta charset="utf-8"><
     <div>
       <h2>Tablichkalar ro'yxati</h2>
       <table><tr><th>№</th><th>Xona (tablichkadagi nomi)</th><th>Joyi</th><th>Ichki o'lchami, m</th></tr>${qatorlar.join('')}</table>
+      <div class="q3"><h2>3-qavat — 12-xona</h2>${reja3()}</div>
       <div class="izoh">
         <p><b>Rejada:</b> qora doira — xona raqami (xona o'rtasida); <span class="belgi">1</span> qizil doira — tablichka qo'yiladigan eshik (koridor tomonida).
           Qizil punktir strelka — raqamlash yo'nalishi.</p>
         <p><b>Tartib:</b> kirish tomondagi pastki koridorda (K2) chap tomondan boshlanadi: sotuv 1, admin 2, keyingi xona 3; so'ng soat strelkasi
           bo'yicha o'ng tomonga — oxirgi xona 4, keyingisi 5, koridor boshidagi xona 6. Keyin yuqori koridor (K1): chap qo'ldagi ko'cha tomondagi xonalar
-          7, 8, 9; o'ng tomonda ustozlar xonasi 11 va call-markaz (server xonasi) 12.</p>
-        <p><b>Jami:</b> ${XONA_RAQAM.length} ta tablichka (10-raqam aniqlansa — ${XONA_RAQAM.length + 1} ta). Koworking, CEO xonasi, ayollar WC va kladovkalar raqamlanmagan.</p>
+          7, 8, 9; o'ng tomonda ustozlar xonasi 10 va call-markaz (server xonasi) 11. 3-qavatdagi o'quv xonasi — 12.</p>
+        <p><b>Jami:</b> ${XONA_RAQAM.length + 1} ta tablichka (2-qavatda ${XONA_RAQAM.length}, 3-qavatda 1). Koworking, CEO xonasi, hojatxonalar va kladovkalar raqamlanmagan.</p>
         <p><b>Usta bilan kelishiladi:</b> tablichka o'lchami, materiali va dizayni; o'rnatish joyi — eshik yonida (shisha devorda yoki profilda), bir xil balandlikda.</p>
       </div>
     </div>

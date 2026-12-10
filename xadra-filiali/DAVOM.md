@@ -42,6 +42,9 @@ Alohida sahna: `manba/blender-sahna.py` → `chizma/3d/Xadra_2-qavat_koworking-s
 `chizma/Xadra_2-qavat_koworking-sahna_v1.2.pdf/png`. 2-qavat umumiy modelidagi eski sahna (`KW_SAHNA`, grafit panel + ekran) hali
 yangilanmagan. Buyurtmachi: 1-qavat resepshndagi taroq ham shu namunaga almashtiriladi (vaqti so'ralgan).
 
+**Xona raqamlari (10.12, `manba/xona-raqam.mjs`):** 2-qavat — K2: sotuv 1, admin 2, SR4 3, SR5 4, SR6 5, SR7 6; K1: SR1 7, SR2 8,
+SR3 9, ustozlar 10, call-markaz 11; 3-qavat o'quv xonasi 12.
+
 **Ochilish — 06.12.2026 (buyurtmachi, 20.11).** Zayavkalar rejasi: `hisob/Xadra_zayavkalar_reja_v1.2.xlsx` (`manba/zayavka-reja.py`
 + recalc) — 15 ta zayavka (Z00 berilgan sanuzel, Z01–Z14 asosiy jadvaldan), jami ~1 047 mln so'm; muddatlar ochilishdan orqaga.
 Profil rangi — kumush (oq panel 4, founder tasdig'ida, 05.11).
@@ -66,7 +69,6 @@ internet va elektr — Toshkent taxminiy narxlari.
 9. Supa chegarasi (eshikdan 2.50 m) va unitaz kabinasi kengligi (1.00 m) to'g'rimi.
 10. Hojatxona zayavkasi: dekor panel 28 dona (95.2 m²) — chizma bo'yicha ~44 m² (15 dona); kafel kleyi 20 qop (~5 yetadi); santexnika ishlari ulushi; asosiy jadvalda devor kafeli (58 m²) o'rniga panel.
 11. Koworking sahnasi: taroq plankasining aniq eni/uzunligi (3.42 m dan qisqa bo'lsa — yotiq chok joyi); tor B bo'laklar eni (0.30 taxmin).
-12. Xona raqamlari (10.12, `xona-raqam.mjs`): 10-raqam qaysi xonaga (ro'yxatda 9 dan keyin 11).
 
 ## Qayta yig'ish (yangi muhitda)
 

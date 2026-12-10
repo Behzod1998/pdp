@@ -290,7 +290,7 @@ export function q3Svg(o = {}) {
     zY(12300, [300, 3150, 3400, 12000], false);
     zY(12650, [0, BINO3.B], false, true);
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.x1} ${vb.y1} ${vb.x2 - vb.x1} ${vb.y2 - vb.y1}" width="${(vb.x2 - vb.x1) / 50}mm" height="${(vb.y2 - vb.y1) / 50}mm">${q.join('')}<g ${SHRIFT}>${L.join('')}</g>${d.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.x1} ${vb.y1} ${vb.x2 - vb.x1} ${vb.y2 - vb.y1}" width="${(vb.x2 - vb.x1) / 50}mm" height="${(vb.y2 - vb.y1) / 50}mm">${q.join('')}<g ${SHRIFT}>${o.yozuv === false ? '' : L.join('')}</g>${d.join('')}</svg>`;
 }
 
 // Hojatxona (2-xona) kattaroq masshtabda, buyurtmachi chizgan ko'rinishda: eshik tepada, deraza pastda.
