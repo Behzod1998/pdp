@@ -45,6 +45,9 @@ yangilanmagan. Buyurtmachi: 1-qavat resepshndagi taroq ham shu namunaga almashti
 **Xona raqamlari (10.12, `manba/xona-raqam.mjs`):** 2-qavat — K2: sotuv 1, admin 2, SR4 3, SR5 4, SR6 5, SR7 6; K1: SR1 7, SR2 8,
 SR3 9, ustozlar 10, call-markaz 11; 3-qavat o'quv xonasi 12.
 
+**2-qavat GKL hisobi (19.12):** `chizma/Xadra_2-qavat_GKL_v1.2.pdf` + `hisob/Xadra_2-qavat_GKL_hisob_v1.2.xlsx` — h 3.5 m: buziladi 57.05 m²
+(B1–B8), yangi GKL 219.1 m² (G1–G28, tomonlar bilan), shisha/eshik ustida 116.8 m² (U, KE); narx 12 $/m² (bir tomoni), buzish 50 000 so'm/m².
+
 **Ochilish — 06.12.2026 (buyurtmachi, 20.11).** Zayavkalar rejasi: `hisob/Xadra_zayavkalar_reja_v1.2.xlsx` (`manba/zayavka-reja.py`
 + recalc) — 15 ta zayavka (Z00 berilgan sanuzel, Z01–Z14 asosiy jadvaldan), jami ~1 047 mln so'm; muddatlar ochilishdan orqaga.
 Profil rangi — kumush (oq panel 4, founder tasdig'ida, 05.11).

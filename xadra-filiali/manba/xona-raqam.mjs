@@ -6,7 +6,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { LOYIHA, XONALAR, ESHIKLAR } from './model.mjs';
+import { LOYIHA, XONALAR, ESHIKLAR, XONA_RAQAM } from './model.mjs';
 import { rangsizSvg, VB_RANGSIZ } from './rangsiz-reja.mjs';
 import { q3Svg } from './qavat3.mjs';
 
@@ -18,20 +18,7 @@ try { ({ chromium } = require('playwright')); } catch {
 const BU = dirname(fileURLToPath(import.meta.url));
 const CHIQISH = join(BU, '..', 'chizma');
 
-// raqam → xona kodi (model.mjs), tablichkadagi nomi, qaysi koridor va tomoni
-export const XONA_RAQAM = [
-  [1, 'XZ1', "Offline sotuv bo'limi", 'K2', 'chap'],
-  [2, 'XZ2', 'Administratsiya', 'K2', 'chap'],
-  [3, 'SR4', "O'quv xonasi", 'K2', 'chap (oxirida)'],
-  [4, 'SR5', "O'quv xonasi", 'K2', "o'ng (oxirida)"],
-  [5, 'SR6', "O'quv xonasi", 'K2', "o'ng"],
-  [6, 'SR7', "O'quv xonasi", 'K2', "o'ng (boshida)"],
-  [7, 'SR1', "O'quv xonasi", 'K1', "chap (ko'cha tomoni)"],
-  [8, 'SR2', "O'quv xonasi", 'K1', "chap (ko'cha tomoni)"],
-  [9, 'SR3', "O'quv xonasi", 'K1', "chap (ko'cha tomoni, oxirida)"],
-  [10, 'XZ3', 'Ustozlar xonasi', 'K1', "o'ng"],
-  [11, 'XZ4', 'Call-markaz (server xonasi)', 'K1', "o'ng (boshida)"],
-];
+// raqam → xona kodi — model.mjs (XONA_RAQAM)
 const X = kod => XONALAR.find(r => r.kod === kod);
 const E = kod => ESHIKLAR.find(e => e.kod === kod);
 const KOR = { K1: X('K1'), K2: X('K2') };

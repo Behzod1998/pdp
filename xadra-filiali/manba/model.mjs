@@ -490,3 +490,20 @@ export const KW_TADBIR = {
 };
 
 export const maydon = r => (r.x2 - r.x1) * (r.y2 - r.y1) / 1e6;
+
+// ---------- Xona raqamlari (eshik tablichkalari; buyurtmachi, 10.12) ----------
+// raqam → xona kodi, tablichkadagi nomi, qaysi koridor va tomoni
+export const XONA_RAQAM = [
+  [1, 'XZ1', "Offline sotuv bo'limi", 'K2', 'chap'],
+  [2, 'XZ2', 'Administratsiya', 'K2', 'chap'],
+  [3, 'SR4', "O'quv xonasi", 'K2', 'chap (oxirida)'],
+  [4, 'SR5', "O'quv xonasi", 'K2', "o'ng (oxirida)"],
+  [5, 'SR6', "O'quv xonasi", 'K2', "o'ng"],
+  [6, 'SR7', "O'quv xonasi", 'K2', "o'ng (boshida)"],
+  [7, 'SR1', "O'quv xonasi", 'K1', "chap (ko'cha tomoni)"],
+  [8, 'SR2', "O'quv xonasi", 'K1', "chap (ko'cha tomoni)"],
+  [9, 'SR3', "O'quv xonasi", 'K1', "chap (ko'cha tomoni, oxirida)"],
+  [10, 'XZ3', 'Ustozlar xonasi', 'K1', "o'ng"],
+  [11, 'XZ4', 'Call-markaz (server xonasi)', 'K1', "o'ng (boshida)"],
+];
+
