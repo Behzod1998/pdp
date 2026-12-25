@@ -16,7 +16,7 @@ const olch = x => `${((x.x2 - x.x1) / 1000).toFixed(2)} × ${((x.y2 - x.y1) / 10
 
 export const VB_RANGSIZ = { x1: -2350, y1: -2400, x2: 25450, y2: 25900 };
 
-export function rangsizSvg({ vb = VB_RANGSIZ, olchamMm = false, xonaYozuv = true } = {}) {
+export function rangsizSvg({ vb = VB_RANGSIZ, olchamMm = false, xonaYozuv = true, olcham = true } = {}) {
   const q = [`<defs><pattern id="gkl" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <line x1="0" y1="0" x2="0" y2="120" stroke="${Q}" stroke-width="16"/></pattern></defs>`];
   q.push(R(vb, 'fill="#fff"'));
@@ -98,7 +98,7 @@ export function rangsizSvg({ vb = VB_RANGSIZ, olchamMm = false, xonaYozuv = true
 
   // o'lcham zanjirlari: o'qlar bo'yicha va umumiy
   const T0 = -DEVOR.yuqori, P0 = ICHKI.y + DEVOR.past, L0 = -DEVOR.chap, R0 = ICHKI.x + DEVOR.ong, Z = { rang: Q, size: 2.8 };
-  q.push(zanjir([0, 3000, 6250, 11950, 12150, 17950, 18150, ICHKI.x], T0 - 700, true, 1, { ...Z, tomon: -1 }),
+  if (olcham) q.push(zanjir([0, 3000, 6250, 11950, 12150, 17950, 18150, ICHKI.x], T0 - 700, true, 1, { ...Z, tomon: -1 }),
     zanjir([L0, R0], T0 - 1550, true, 1, { ...Z, tomon: -1 }),
     zanjir([0, 5950, 6150, 11950, 12150, 17950, 18150, ICHKI.x], P0 + 700, true, 1, { ...Z, tomon: 1 }),
     zanjir([0, 6500, 9300, 15100, 18350, 18450, 21250, 21450, ICHKI.y], L0 - 700, false, 1, { ...Z, tomon: -1 }),

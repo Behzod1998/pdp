@@ -39,7 +39,7 @@ const strelka = (x1, y1, x2, y2, w = 14) => {
 
 // ---------- 1-qavat ----------
 export const VB1 = { x1: -1700, y1: -1700, x2: 8300, y2: 9300 };
-export function rangsiz1Svg() {
+export function rangsiz1Svg({ olcham = true } = {}) {     // olcham: false — o'lcham zanjirlarisiz (evakuatsiya rejasi)
   const q = [DEFS, R(VB1, 'fill="#fff"')];
   const Z = ZINA1, I = BINO1.ichki;
   // zina: pastki marsh va maydoncha (kesimgacha); yuqori marsh — tepada (punktir); ostida h < 2 m
@@ -83,7 +83,7 @@ export function rangsiz1Svg() {
     strelka(3585, 9050, 3585, 8350, 30), T(4250, 8800, 'KIRISH', 220, 'font-weight="700"'));
   // o'lcham zanjirlari
   const Zc = { rang: Q, size: 1.75 };
-  q.push(zanjir([0, BINO1.L], -1250, true, 1, { ...Zc, tomon: -1 }),
+  if (olcham) q.push(zanjir([0, BINO1.L], -1250, true, 1, { ...Zc, tomon: -1 }),
     zanjir([0, 250, 1550, 2450, 2650, 3250, 3550, 3710, 4310, 4610, 4880, 6250, BINO1.L], -600, true, 1, { ...Zc, size: 1.4, tomon: -1 }),
     zanjir([TAMBUR.x1, 2880, 4290, TAMBUR.x2], 8250, true, 1, { ...Zc, size: 1.4, tomon: 1 }),
     zanjir([0, BINO1.B, TAMBUR.y2], -1250, false, 1, { ...Zc, tomon: -1 }),
@@ -94,7 +94,7 @@ export function rangsiz1Svg() {
 
 // ---------- 3-qavat ----------
 export const VB3 = { x1: -1300, y1: -1300, x2: 13000, y2: 12850 };
-export function rangsiz3Svg() {
+export function rangsiz3Svg({ olcham = true, yozuv = true } = {}) {     // evakuatsiya rejasi uchun: o'lchamsiz, xona yozuvlarisiz
   const q = [DEFS, R(VB3, 'fill="#fff"')];
   // o'zgarmaydigan xonalar (3 — qozonxona, 4 — yopiq xona) — xira shtrix
   XONA3.filter(x => x.tur === 'yopiq').forEach(x => q.push(R(x, 'fill="url(#sh)" opacity=".55"')));
@@ -134,14 +134,14 @@ export function rangsiz3Svg() {
   // yozuvlar
   const X = kod => XONA3.find(x => x.kod === kod);
   const w = x => m2(x.x2 - x.x1, x.y2 - x.y1);
-  q.push(T(1650, 5250, 'Zinapoya', 260, 'font-weight="700"'), T(1650, 5560, '(2-qavatdan)', 190),
+  if (yozuv) q.push(T(1650, 5250, 'Zinapoya', 260, 'font-weight="700"'), T(1650, 5560, '(2-qavatdan)', 190),
     T(4350, 4000, '1 · Koridor', 280, 'font-weight="700"'), T(4350, 4320, `${X('1').A.toFixed(2)} m²`, 210), T(5220, 1100, 'tambur', 180),
     T(9300, 2150, '2 · Erkaklar hojatxonasi', 260, 'font-weight="700"'), T(9300, 2450, `${w(X('2'))} · ${X('2').A.toFixed(2)} m²`, 190),
     T(2300, 7500, '3 · Qozonxona', 260, 'font-weight="700"'), T(2300, 7800, `${w(X('3'))} · ${X('3').A.toFixed(2)} m²`, 190),
     T(3000, 10600, '4 · Yopiq xona', 260, 'font-weight="700"'), T(3000, 10900, `${w(X('4'))} · ${X('4').A.toFixed(2)} m²`, 190),
     T(8825, 7600, "5 · O'quv xonasi", 340, 'font-weight="700"'), T(8825, 7980, `${w(X('5'))} · ${X('5').A.toFixed(2)} m²`, 240));
   const Zc = { rang: Q, size: 1.75 };
-  q.push(zanjir([0, BINO3.L], -1000, true, 1, { ...Zc, tomon: -1 }),
+  if (olcham) q.push(zanjir([0, BINO3.L], -1000, true, 1, { ...Zc, tomon: -1 }),
     zanjir([300, 2900, 3000, 4600, 4700, 5750, 6100, 7550, 11550], -450, true, 1, { ...Zc, size: 1.4, tomon: -1 }),
     zanjir([0, 300, 4300, 4400, 5750, 6100, 11550, BINO3.L], 12550, true, 1, { ...Zc, size: 1.4, tomon: 1 }),
     zanjir([0, BINO3.B], -1050, false, 1, { ...Zc, tomon: -1 }),

@@ -72,6 +72,7 @@ internet va elektr — Toshkent taxminiy narxlari.
 9. Supa chegarasi (eshikdan 2.50 m) va unitaz kabinasi kengligi (1.00 m) to'g'rimi.
 10. Hojatxona zayavkasi: dekor panel 28 dona (95.2 m²) — chizma bo'yicha ~44 m² (15 dona); kafel kleyi 20 qop (~5 yetadi); santexnika ishlari ulushi; asosiy jadvalda devor kafeli (58 m²) o'rniga panel.
 11. Koworking sahnasi: taroq plankasining aniq eni/uzunligi (3.42 m dan qisqa bo'lsa — yotiq chok joyi); tor B bo'laklar eni (0.30 taxmin).
+12. Evakuatsiya rejasi (25.12): qayerga osiladi (orientatsiya), o't o'chirgichlar soni/joyi, ZN1 1-qavatda qayerga chiqadi, rus tili kerakmi.
 
 ## Qayta yig'ish (yangi muhitda)
 
