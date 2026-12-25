@@ -2,8 +2,8 @@
 // Tuzilishi GOST 34428-2018 / GOST R 12.2.143 (MDH) va ISO 23601 talablari bo'yicha: grafik qism (reja, evakuatsiya yo'llari —
 // asosiy yashil yaxlit, zaxira — yashil punktir, «Siz shu yerdasiz», chiqishlar, o't o'chirgich, IPR, aptechka, telefon, elektr shiti),
 // shartli belgilar, matn qismi (yong'in chiqqanda harakat tartibi, telefonlar), tasdiq va mas'ul shaxs imzosi.
-// Yong'in uskunalari joyi: IPR, tablo — tizim chizmasidan (tizim-chizma.mjs); o't o'chirgichlar osilgan (buyurtmachi, 25.12) — rejadagi joyi
-// loyiha bo'yicha, haqiqiy joyi bilan solishtiriladi; aptechka — taklif. Tasdiq: direktor Behzodjon Boltaboyev (buyurtmachi), qolgan imzolar bo'sh.
+// Yong'in uskunalari joyi: IPR, tablo — tizim chizmasidan (tizim-chizma.mjs); o't o'chirgichlar 2-qavatda — o'tish yo'lagida ZN1 eshigi oldida (buyurtmachi, 25.12); 1- va 3-qavatdagi joyi
+// loyiha bo'yicha, haqiqiy joyi bilan solishtiriladi; aptechka — taklif. Tasdiq: PDP Academy direktori Behzodjon Boltaboyev (buyurtmachi), qolgan imzolar bo'sh.
 // 2-qavatda 2 ta reja: kirish zalida va K1 koridori kirishida. Qo'shimcha: ZN1/ZN2 zinalari qayerdaligini ko'rsatuvchi rasm.
 //   node evakuatsiya.mjs → ../chizma/Xadra_evakuatsiya_rejasi_<qavat>-qavat_v1.2.png va bitta PDF (3 bet)
 import { dirname, join } from 'node:path';
@@ -67,13 +67,14 @@ function qavat2(reja = 1) {     // reja 1 — kirish zalida (ZN2 yonida), reja 2
   q.push(yol([[20600, 8250], [5200, 8250], [5200, 18950], [3350, 19300]], w));      // koridor yozuvini yopmasligi uchun o'qdan biroz chetda
   q.push(yol([[20600, 15550], [5200, 15550]], w));
   // zaxira: koworkingning shimoliy qismidan o'tish yo'lagi (6) orqali ZN1 zinasiga
-  q.push(yol([[4800, 8200], [4800, 6000], [3200, 5700], [1700, 5000]], w, true));
+  q.push(yol([[4800, 8200], [4800, 5550], [3200, 5550], [1700, 5000]], w, true));
   // chiqishlar
   q.push(qoy('chiqish', 2300, 19300, s * 1.25), T(2300, 20300, 'ZN2 zinasi — 1-qavatga, chiqish', 230, 'font-weight="700" fill="#0a5f2a"'));
-  q.push(qoy('chiqish', 1500, 3600, s * 1.25), T(1500, 2900, 'ZN1 zinasi (zaxira)', 230, 'font-weight="700" fill="#0a5f2a"'));
+  q.push(qoy('chiqish', 1500, 3600, s * 1.25), T(1500, 2900, 'ZN1 zaxira zina — orqa eshikka', 230, 'font-weight="700" fill="#0a5f2a"'));
   // uskunalar: IPR (tizim chizmasi), o't o'chirgich (taklif), aptechka, elektr shiti
   [[3700, 18770], [3200, 4620], [12050, 8950], [12050, 16170]].forEach(([x, y]) => q.push(qoy('ipr', x, y, s)));     // IPR Q1–Q4 (tizim chizmasi), belgi yo'lni yopmasin
-  [[4300, 19150], [3800, 5000], [11450, 8950], [11450, 16170], [6700, 9800]].forEach(([x, y]) => q.push(qoy('otochirgich', x, y, s)));
+  // o't o'chirgichlar (buyurtmachi, 25.12): o'tish yo'lagida, ZN1 zinasi eshigidan oldin chap tomonda (g'arbga qaraganda — janubiy devor yonida)
+  [[3450, 6050], [3950, 6050]].forEach(([x, y]) => q.push(qoy('otochirgich', x, y, s)));
   q.push(qoy('aptechka', 12750, 12850, s), qoy('shit', 5450, 5800, s));
   // xona raqamlari
   for (const [n, kod, nom] of XONA_RAQAM) { const [cx, cy] = mk(X(kod)); q.push(T(cx, cy + 120, `${n} · ${nom.replace(' (server xonasi)', '')}`, 340, 'font-weight="700" fill="#1d2733"')); }
@@ -101,7 +102,7 @@ function qavat3() {
   const s = 280, w = 70, q = [];
   q.push(yol([[8800, 6500], [6400, 4850], [5200, 4850], [3700, 3600], [3500, 1200], [2600, 1000]], w));      // o'quv xonasidan → koridor → zina
   q.push(yol([[7200, 1900], [5300, 1900], [5300, 3500], [4000, 3500]], w * .8));                              // hojatxonadan (tambur orqali)
-  q.push(qoy('chiqish', 1600, 2800, s * 1.3), T(1600, 5100, 'ZN1 zinasi — pastga', 170, 'font-weight="700" fill="#0a5f2a"'));
+  q.push(qoy('chiqish', 1600, 2800, s * 1.3), T(1600, 5100, 'ZN1 zinasi — pastga, orqa eshikka', 150, 'font-weight="700" fill="#0a5f2a"'));
   q.push(qoy('ipr', 3300, 1650, s), qoy('otochirgich', 3300, 2150, s));
   q.push(T(8825, 7800, "12 · O'quv xonasi", 300, 'font-weight="700" fill="#1d2733"'), T(9300, 2250, 'Hojatxona', 240, 'font-weight="700" fill="#1d2733"'),
     T(4350, 4300, 'Koridor', 240, 'font-weight="700" fill="#1d2733"'), T(2300, 7500, 'Qozonxona', 200, 'fill="#555"'), T(3000, 10600, 'Yopiq xona', 200, 'fill="#555"'));
@@ -137,7 +138,7 @@ const varaq = (Q) => `<section class="varaq">
   <header>
     <div><h1>EVAKUATSIYA REJASI${Q.reja ? ` <small>· ${Q.reja}-reja</small>` : ''}</h1>
       <div class="obyekt">${LOYIHA.brend} · ${LOYIHA.filial} — ${Q.qavat}-qavat (${Q.maydon})</div></div>
-    <div class="tasdiq"><b>TASDIQLAYMAN</b><br>${LOYIHA.brend} · ${LOYIHA.filial} direktori<br>
+    <div class="tasdiq"><b>TASDIQLAYMAN</b><br>${LOYIHA.brend} direktori<br>
       <span style="display:inline-block;border-bottom:.3mm solid #111;width:30mm"></span> <b>Behzodjon Boltaboyev</b><br>«____» ______________ 2026-y.</div>
   </header>
   <div class="asosiy">
@@ -175,7 +176,7 @@ function zinalarRasm() {
     `<rect x="${mx - 3300}" y="${my - 520}" width="6600" height="760" rx="120" fill="${rang}"/><text x="${mx}" y="${my}" font-size="430" font-weight="700" text-anchor="middle" fill="#fff" font-family="Liberation Sans, Arial">${matn}</text>`;
   q.push(belgi({ x1: 0, y1: 0, x2: 3000, y2: 6300 }, '#e65100', 'ZN1 — ZAXIRA ZINA', 9000, 5600), belgi({ x1: 0, y1: 18450, x2: 3650, y2: 21250 }, '#1565c0', 'ZN2 — ASOSIY ZINA (kirish)', 9800, 19600));
   q.push(`<line x1="3000" y1="4800" x2="5700" y2="5500" stroke="#e65100" stroke-width="60"/>`, `<line x1="3650" y1="19600" x2="6500" y2="19600" stroke="#1565c0" stroke-width="60"/>`);
-  q.push(yol([[4800, 8200], [4800, 6000], [3200, 5700], [1700, 5000]], 130, true));
+  q.push(yol([[4800, 8200], [4800, 5550], [3200, 5550], [1700, 5000]], 130, true));
   for (const [n, kod, nom] of XONA_RAQAM) { const [cx, cy] = mk(X(kod)); if (n === 6) continue; q.push(T(cx, cy + 120, `${n} · ${nom.replace(' (server xonasi)', '')}`, 320, 'font-weight="700" fill="#1d2733"')); }
   const svg = rangsizSvg({ vb: { x1: -700, y1: -700, x2: 24600, y2: 25000 }, xonaYozuv: false, olcham: false });
   return `<section class="varaq" style="grid-template-rows:20mm 1fr 0">
@@ -184,8 +185,8 @@ function zinalarRasm() {
     <div style="font-size:10pt;line-height:1.5">
       <h2 style="background:#e65100">ZN1 — ZAXIRA ZINA</h2>
       <p>Binoning <b>shimoli-g'arbiy burchagida</b> (rejada chap yuqorida), ayollar hojatxonasi yonida. Koworkingning shimoliy devoridagi eshikdan
-        <b>o'tish yo'lagiga</b>, undan chapdagi eshik orqali zinaga chiqiladi. Shu zina <b>3-qavatga</b> (o'quv xonasi va erkaklar hojatxonasi) ham olib chiqadi va pastga tushadi.</p>
-      <p style="margin-top:2mm"><b>Joyida tekshiring:</b> ZN1 pastda (1-qavatda) qayerga chiqadi — alohida eshik bilan ko'chagami? Evakuatsiya rejasida u zaxira chiqish.</p>
+        <b>o'tish yo'lagiga</b>, undan chapdagi eshik orqali zinaga chiqiladi. Shu zina <b>3-qavatga</b> (o'quv xonasi va erkaklar hojatxonasi) ham olib chiqadi.</p>
+      <p style="margin-top:2mm">Pastda — binoning <b>orqa tomonidagi eshikka</b> chiqadi: favqulodda vaziyatlar uchun qo'shimcha zaxira zina va eshik. O't o'chirgichlar — o'tish yo'lagida, zinaga kirishdan oldin chap tomonda.</p>
       <h2 style="background:#1565c0;margin-top:5mm">ZN2 — ASOSIY ZINA</h2>
       <p>Binoning <b>janubi-g'arbiy qismida</b>, kirish zali yonida — 1-qavatdagi turniket va resepshn bilan bog'langan zina. Hamma kunda shu zinadan kiradi; evakuatsiyaning asosiy yo'li ham shu.</p>
     </div></div><footer></footer></section>`;
